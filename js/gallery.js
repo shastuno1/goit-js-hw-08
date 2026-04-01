@@ -66,28 +66,22 @@ const images = [
 
 const galleryContainer = document.querySelector(".gallery");
 
-// 1. Створення розмітки з використанням деструктуризації об'єктів
+// Створення розмітки (важливо: додаємо клас gallery-link)
 const galleryMarkup = images
   .map(({ preview, original, description }) => {
     return `
     <li class="gallery-item">
       <a class="gallery-link" href="${original}">
-        <img
-          class="gallery-image"
-          src="${preview}"
-          alt="${description}"
-        />
+        <img class="gallery-image" src="${preview}" alt="${description}" />
       </a>
     </li>`;
   })
   .join("");
 
-// Додаємо розмітку в список
 galleryContainer.innerHTML = galleryMarkup;
 
-// 2. Ініціалізація SimpleLightbox
-// Це автоматично додає стрілочки, закриття на Esc та лічильник зображень
+// Ініціалізація SimpleLightbox (це дасть стрілочки та гортання)
 const lightbox = new SimpleLightbox(".gallery a", {
-  captionsData: "alt", // Беремо текст для підпису з атрибута alt
-  captionDelay: 250, // Затримка появи підпису
+  captionsData: "alt",
+  captionDelay: 250,
 });
