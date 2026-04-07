@@ -66,13 +66,18 @@ const images = [
 
 const galleryContainer = document.querySelector(".gallery");
 
-// Створення розмітки (важливо: додаємо клас gallery-link)
+// 1. Створення розмітки (додано data-source для зберігання посилання на велике фото)
 const galleryMarkup = images
   .map(({ preview, original, description }) => {
     return `
     <li class="gallery-item">
       <a class="gallery-link" href="${original}">
-        <img class="gallery-image" src="${preview}" alt="${description}" />
+        <img
+          class="gallery-image"
+          src="${preview}"
+          data-source="${original}"
+          alt="${description}"
+        />
       </a>
     </li>`;
   })
@@ -80,8 +85,20 @@ const galleryMarkup = images
 
 galleryContainer.innerHTML = galleryMarkup;
 
-// Ініціалізація SimpleLightbox (це дасть стрілочки та гортання)
-const lightbox = new SimpleLightbox(".gallery a", {
-  captionsData: "alt",
-  captionDelay: 250,
+// 2. Делегування подій для відкриття модального вікна basicLightbox
+galleryContainer.addEventListener("click", (event) => {
+  // Забороняємо стандартну дію браузера (перехід за посиланням)
+  event.preventDefault();
+
+  // Перевіряємо, чи клікнули по картинці. Якщо ні — нічого не робимо
+  if (event.target.nodeName !== "IMG") {
+    return;
+  }
+
+  // Створюємо та показуємо модалку з великою картинкою
+  const instance = basicLightbox.create(`
+    <img src="${event.target.dataset.source}" width="800" height="600">
+  `);
+
+  instance.show();
 });
